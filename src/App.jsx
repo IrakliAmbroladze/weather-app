@@ -1,35 +1,38 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import "./App.css";
+import { Route, Routes } from "react-router-dom";
+import Profile from "./pages/Profile";
+import Home from "./pages/Home";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Billing from "./pages/settings/Billing";
+import ChangePassword from "./pages/settings/ChangePassword";
+import SettingsHome from "./pages/settings/SettingsHome";
+import SettingsLayout from "./layouts/SettingsLayout";
+import Products from "./pages/Products";
+import { Post } from "./pages/Post";
+import Posts from "./pages/Posts";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="flex flex-col h-dvh">
+      <Header />
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/posts/:id" element={<Post />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/posts" element={<Posts />} />
+          <Route path="/settings" element={<SettingsLayout />}>
+            <Route index element={<SettingsHome />} />
+            <Route path="billing" element={<Billing />} />
+            <Route path="change-password" element={<ChangePassword />} />
+          </Route>
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  );
 }
 
-export default App
+export default App;
