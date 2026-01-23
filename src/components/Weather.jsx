@@ -50,8 +50,8 @@ export default function Weather() {
   return (
     <div className="relative flex justify-center items-center h-full w-full bg-[url(/assets/weather.jpg)] bg-cover bg-center">
       <div className="absolute inset-0 bg-black/40"></div>
-      <div className="relative z-10 max-w-4xl w-full text-white">
-        <h1 className="text-3xl font-bold text-center mb-5">
+      <div className="relative z-10 max-w-4xl w-full text-white p-5">
+        <h1 className="text-3xl font-bold text-center my-5">
           Today's Weather Forecast
         </h1>
         <Search {...{ searchRef, handleSearch }} />
