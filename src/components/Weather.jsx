@@ -55,7 +55,7 @@ export default function Weather() {
           Today's Weather Forecast
         </h1>
         <Search {...{ searchRef, handleSearch }} />
-        <div className="min-h-[400px] border max-w-4xl w-full text-white bg-white/10 backdrop-blur-xs mt-[40px] rounded-md flex flex-col justify-between px-5 py-2">
+        <div className="min-h-[400px] border max-w-4xl w-full text-white bg-white/10 backdrop-blur-xs mt-[20px] sm:mt-[40px] rounded-md flex flex-col justify-between px-5 py-2">
           {isLoading ? (
             <Loader />
           ) : (
@@ -75,7 +75,7 @@ export default function Weather() {
                   )}
                 </h3>
               </div>
-              <div className="flex gap-5 items-center">
+              <div className="flex gap-5 items-center mb-5">
                 <h2 className="text-5xl font-bold">
                   {Math.round(weather?.main.temp) || "--"}°
                 </h2>
@@ -83,7 +83,7 @@ export default function Weather() {
                   {weather?.weather[0].main || "----"}
                 </h3>
               </div>
-              <div className=" flex justify-between gap-4">
+              <div className=" flex justify-between gap-4 flex-col sm:flex-row">
                 {weatherData.map((item) => (
                   <WeatherCard
                     title={item.title}
